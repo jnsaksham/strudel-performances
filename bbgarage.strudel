@@ -1,0 +1,62 @@
+setCpm(161/4)
+await samples('https://raw.githubusercontent.com/jnsaksham/samples/main/beep-street/strudel.json')
+
+
+// breakbeat 1
+$bb1: s("bs:2/4").fit()
+  .rib(28, 4)
+.hpf(800)
+.lpf(3000)
+  .pan(-.5)
+.gain(slider(0.7236, 0, 1.2))
+
+$bb2: s("bs:1/4").fit()
+  .rib(10, 4)
+.lpf(slider(1136,200,5000))
+.diode("2:.5")
+.gain(0.3)
+.lpenv(3)
+.delay("0.8")
+
+// bass
+$: note("[c1, c2]!16").beat("<0, 2, 4, 5, 7, 8, 9, 10, 12, 13, 14>",16).add("<0>")
+  .scale("c:minor:pentatonic")
+  .s("supersaw")
+  .lpf(slider(201.7, 100, 1000))
+  .lpenv("<2 1.8 1.5 1.2>")
+  .lpd(.5)
+  .lpq(8)
+  .decay(.2)
+  .sustain(.1)
+.gain(slider(0.8892,0,1.2))
+.orbit(3)
+
+
+// melody
+let notes = "[c4 e4] [~ c4 g4 b4] [c4 ~ e4 b4] [~ c4 g4 b4]"
+
+$: note(irand(5).seg("<16>").rib(0.5,1).add("<[0 5 1] [5 7 8]>"))
+         // .rib(14,1)
+.scale("c:minor")
+.s("supersaw")
+  // .attack(0.05)
+  // .decay(0.15)
+  .unison(5)
+  .lpenv(1)
+  // .lpq(0.3)
+  .hpf(500)
+  .pan(rand)
+  .jux(rev)
+  .delay(0.7)
+  .clip(0.7)
+// .orbit(3)
+._pianoroll()
+
+// kick
+$: s("sbd!4")
+  .beat("<0, 4, 8, 12, 13, 14>",16)
+  // .almostNever(ply("2"))
+.diode("2.5:0.4")
+.gain(0.25)
+.duck("3")
+._scope()

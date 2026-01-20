@@ -1,0 +1,59 @@
+// await samples('https://raw.githubusercontent.com/jnsaksham/samples/main/pad/strudel.json')
+await samples('https://raw.githubusercontent.com/switchangel/pad/main/strudel.json')
+
+setCpm(140/4)
+
+$: note("<c5!4>*8")
+  .beat("<1, 2, 4, 5, 6, 7, 10, 11, 13, 14, 15>",16)
+  .sound("sawtooth")
+.fm("2")
+.fmh(10)
+  .decay(0.05)
+  .room(1)
+  .pan(rand)
+._scope()
+
+
+// 7.9, 6.95, 7.9, 6.95, 11, 12, 11, 12. End with 9
+$: n("0!16".add(berlin.fast(1).mul(8)).rib(6.95,1)).scale("a:minor")
+  // .s("gm_shakuhachi")
+  .s("gm_viola")
+  .room("1:4")
+  .lpf(2500)
+  .diode("0.8:1")
+  .orbit(4)
+._pianoroll()
+
+// pad
+$: stack(
+  note("<c3>").s("sine").gain(0.6).unison(11),
+  note("<c3>").s("white").gain(0.05)
+)
+.attack(1)
+.decay(0)
+.sustain(1)
+.release(1)
+  .lpf(slider(5000,200,5000))
+.orbit(4)
+
+// bass - improve brightness. make it pop
+$: note("<c2!16>")
+  .beat("<2, 3, 6, 7, 8, 11, 13, 14, 15>",16)
+.sound("sawtooth")
+  .lpf(200)
+  .lpenv(2)
+  .diode("1.5:0.6")
+.fm(1)
+.fmh(4)
+  .gain(slider(1))
+.orbit(3)
+._scope()
+
+
+// // kick
+$: sound("jazz!4")
+  // .beat("<0, 4, 8, 11, 13, 14>",16)
+  .lpf(200)
+.almostNever(ply("2 | 4"))
+.duck("4")
+// ._scope().duck("3")

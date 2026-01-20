@@ -1,0 +1,20 @@
+register('rlpf', (x, pat) => { 
+  return pat.lpf(pure(x).mul(12).pow(4)) 
+})
+
+setcpm(140/4)
+
+// bg melodic
+$: n(irand(7).seg(16).rib(34,2))
+.scale("d:minor:pentatonic").delay(0.8).rlpf(slider(0.732))
+  .pan(rand).diode("1:1")
+.s("supersaw")._pianoroll()
+// Kick
+$: s("sbd").beat("0,3,6,8,11,14,15",16)
+
+// hh
+$: s("white!16").dec(tri.range(0.05,0.15))
+
+// bass
+$: n("0 _ _ -2 _ _ 1 -2".seg(8).sub(5)).scale("d:minor:pentatonic").octave(0)
+  .s("supersaw").rlpf(slider(1)).gain(1.2)

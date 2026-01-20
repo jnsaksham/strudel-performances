@@ -1,0 +1,60 @@
+setCpm(140/4)
+
+// lpf between 0 and 1
+register('rlpf', (x, pat) => { return pat.lpf(pure(x).mul(12).pow(4)) })
+
+//hpf between 0 and 1
+register('rhpf', (x, pat) => { return pat.hpf(pure(x).mul(12).pow(4)) })
+
+register('acidenv', (x, pat) => pat.rlpf(.25).lpenv(x * 9).lps(.2).lpd(.15))
+
+samples({
+  bb1: '10_break.wav',
+  bb2: '11_break.wav',
+  bb3: '12_break.wav',
+    }, 'https://raw.githubusercontent.com/switchangel/breaks/main/');
+
+_$: s("bb2/2").fit().fast(3)
+.scrub(0.4, 1/4)
+.rlpf(0.7)
+.rhpf(0.4)
+.room(0.5)
+
+// hh
+$: s("white!16")
+  .dec(irand(10).div(100))
+  .attack(irand(10).div(1000))
+
+// melodic content
+
+$: note("<0!2 ~ 2 ~ 4 8!2 ~ 8!2 ~ ~ 7 8>*16")
+        // .add("<0 [1 3] 4 [[7 5] 5]>"))
+.s("sawtooth")
+  .detune(0.8)
+.scale("d:phrygian")
+.diode("0.6:1")
+  .clip(0.7)
+  .jux(rev())
+  .pan(rand)
+  .delay(0.6)
+.almostNever(ply("2 | 4"))
+  .acidenv(slider(0.638))
+  // .rib(8, 2)
+.o(3)
+// ._pianoroll()
+
+$: s("sh09_bd!4, rolandsystem100_bd!4").sub(12).rlpf(0.5)
+  // .s("rolandsystem100_bd!4")
+  .almostNever(ply("2 | 4"))
+.duck("3")
+
+// clap
+$: s("clap!4")
+
+// bass
+$: note("<0!2 ~ 3 ~ 7 5 -2>*8".transpose(-7))
+  .scale("d:phrygian")
+  .s("wt_digital")
+  .detune(7)
+  .o(4)
+._pianoroll()
