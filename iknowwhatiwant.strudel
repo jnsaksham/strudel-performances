@@ -1,0 +1,110 @@
+setCps(130/60/4)
+
+const scale = "g:minor"
+
+const bass_notes = [
+  "<0@2 0@2 -2@2 -1@2>"
+]
+
+const rhythms = [
+  "x ~ x x ~ x x x ~ x ~ x x x ~ x",
+  "~ x x x ~ x x x ~ x x x ~ x x x"
+]
+
+let bass = note(pick(bass_notes, 0).sub(14))  // 11,16 and 5,8
+  .struct(pick(rhythms, 0))
+  .scale(scale)
+    .s("sawtooth")
+  .off(1/16, add(note("<12>")))
+    .add(note("0,0.06"))                  // tiny “detune” thickness
+    .clip("1.2")
+  .lpf(slider(763.1, 100, 2000))
+  .hpf(100)
+  .lpenv(1.5)
+  .delay(0.8)
+    .gain(.7)
+  .orbit(1)
+
+let sub_bass = note(pick(bass_notes, 0).sub(7))
+.struct(pick(rhythms, 0))
+.scale(scale)
+.s("sawtooth")
+.lpf(150)
+.shape(.4)
+._pianoroll()
+
+
+
+let melodic_patterns = [
+  "<10 9 11 4>",
+  "<9 6 8 10>"
+]
+
+let melody = n(irand(8).seg(16)).slow(4)
+.sound("sawtooth")
+.rib(pick(melodic_patterns, "<0!4 1!4>"),1)
+.acidenv(slider(0.792))
+.scale(scale)
+.struct(pick(rhythms, 0))
+.hpf(300)
+  .room(0.3)
+  .gain(1)
+.delay(0.5)
+.orbit(2)
+// .punchcard()
+._pianoroll()
+
+// breakbeat
+let bb = s("jungle_breaks:0")
+.hpf(200)
+.lpf(3000)
+.chop(16)
+.gain(0.5)
+  .orbit(3)
+
+let kick = s("sbd!4")
+.shape(0.35)
+.lpf(150)
+.orbit(4)
+.duck("1:2:3")
+
+const vox_scrubs = [
+  "{0.12!2 ~ ~ ~}",
+  "{0.12!4 0.5!4 0!2 0.35!2}"
+]
+
+let vox1 = s("boo-naina:0")
+.scrub(pick(vox_scrubs, 1))
+.note("<0 0 0 [-2 0]>".add("36"))
+.struct(pick(rhythms, 0))
+// .note("<0 5 3 <[0 3] [3 0]>>".add(36))
+.attack(0.13)
+.hpf(150)
+.lpf(3000)
+.shape(0.4)
+.room(1.2)
+.delay(0.8)
+.clip(0.7)
+.pan(rand)
+.gain(0.7)
+// .chop(2)
+
+$instruments: stack(
+  sub_bass,
+  bass,
+  // melody,
+)
+// .lpf(mousex.seg(8).range(0,4000))
+
+$percs: stack(
+  kick,
+  bb
+)
+// .lpf(mousex.seg(8).range(0,4000))
+
+$vox: stack(
+  // vox1,
+)
+// .hpf(mousex.seg(8).range(0,4000))
+
+// all(x=>x.lpf(mousex.seg(8).range(0,4000)))
